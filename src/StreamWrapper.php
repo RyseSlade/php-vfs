@@ -783,4 +783,13 @@ final class StreamWrapper
 
         return true;
     }
+
+    /**
+     * @psalm-suppress UnusedParam
+     * @return resource|false
+     */
+    private function stream_cast(int $cast_as): mixed
+    {
+        return false;
+    }
 }
