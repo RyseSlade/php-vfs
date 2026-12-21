@@ -8,6 +8,7 @@ use Aedon\VFS\SymlinkNode;
 use Aedon\VFS\VirtualFileSystem;
 use PHPUnit\Framework\TestCase;
 
+use function dirname;
 use function is_dir;
 
 final class IsDirTest extends TestCase
@@ -19,6 +20,15 @@ final class IsDirTest extends TestCase
             'directory' => [],
             'symlink' => '@filename',
         ]);
+    }
+
+    public function testShouldCheckRootIsDirectory(): void
+    {
+        $subject = $this->buildSubject();
+
+        $result = is_dir(dirname($subject->path('file-not-exists')));
+
+        self::assertTrue($result);
     }
 
     public function testShouldCheckFileIsDirectory(): void

@@ -179,7 +179,7 @@ final class VirtualFileSystem
      */
     public function node(string $path): Node
     {
-        if ($path === '/' || $path === $this->path('/')) {
+        if ($path === '/' || $path === $this->path('/') || $path === self::PROTOCOL_PATH) {
             return $this->root;
         }
 
